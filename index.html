@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 비서실 · 피클 + 메타 뮤즈</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+  <!-- 로그인 게이트 -->
+  <main id="login-view" class="login-shell">
+    <section class="login-card">
+      <div class="brand-badge">AI OFFICE · NO.02</div>
+      <h1>AI 비서실</h1>
+      <p class="subtitle">피클 AI와 메타 뮤즈가 같은 방에서 답하고 회의하는 웹 비서실입니다.</p>
+      <div id="google-btn-wrap" class="google-btn-wrap"></div>
+      <p id="login-error" class="error-text" hidden></p>
+    </section>
+  </main>
+
+  <!-- 메인 앱 -->
+  <div id="app-view" class="app-shell" hidden>
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="dot-live"></span>
+        <strong>AI 비서실</strong>
+        <span id="user-email-badge" class="user-badge"></span>
+      </div>
+      <div class="topbar-right">
+        <button id="btn-sync" class="ghost-btn" type="button">새로고침</button>
+        <button id="btn-logout" class="ghost-btn" type="button">로그아웃</button>
+      </div>
+    </header>
+
+    <nav class="tabbar" role="tablist">
+      <button class="tab-btn active" data-tab="directive" type="button">비서실 지시</button>
+      <button class="tab-btn" data-tab="room" type="button">에이전트 채팅방</button>
+    </nav>
+
+    <!-- 탭 1: 비서실 지시 -->
+    <section id="tab-directive" class="tab-panel active">
+      <div class="panel-card">
+        <div class="row-between">
+          <h2>1회 지시 보내기</h2>
+          <span class="poll-hint">25초마다 자동 확인</span>
+        </div>
+        <div class="target-group" role="radiogroup" aria-label="전달 대상">
+          <label class="chip-radio">
+            <input type="radio" name="directive-target" value="agent-room" checked />
+            <span>메타 뮤즈</span>
+          </label>
+          <label class="chip-radio">
+            <input type="radio" name="directive-target" value="pickle" />
+            <span>피클 AI</span>
+          </label>
+        </div>
+        <textarea id="directive-input" rows="3" placeholder="선택한 AI에게 보낼 1회 지시를 입력하세요."></textarea>
+        <div class="row-end">
+          <button id="btn-send-directive" class="primary-btn" type="button">지시 보내기</button>
+        </div>
+      </div>
+
+      <div class="list-header">
+        <h3>최근 지시 내역</h3>
+        <span id="directive-status" class="status-text">대기 중</span>
+      </div>
+      <div id="directive-list" class="directive-list"></div>
+    </section>
+
+    <!-- 탭 2: 에이전트 채팅방 -->
+    <section id="tab-room" class="tab-panel" hidden>
+      <div class="room-toolbar">
+        <span id="room-status" class="status-text">28초마다 피드 동기화 · 다음 답변을 기다려요</span>
+        <div class="room-actions">
+          <button id="btn-room-reset" class="ghost-btn small" type="button">화면 정리</button>
+        </div>
+      </div>
+
+      <div id="room-feed" class="room-feed"></div>
+
+      <div class="composer-wrap">
+        <div class="mode-bar">
+          <div class="mode-toggle">
+            <button id="mode-single" class="mode-btn active" type="button">💬 1회 질문</button>
+            <button id="mode-meeting" class="mode-btn" type="button">🤝 자동 회의</button>
+          </div>
+          <div id="turn-pills" class="turn-pills" hidden>
+            <button class="pill-btn active" data-turns="4" type="button">4턴</button>
+            <button class="pill-btn" data-turns="6" type="button">6턴</button>
+            <button class="pill-btn" data-turns="8" type="button">8턴</button>
+          </div>
+        </div>
+        <p id="composer-hint" class="composer-hint">뮤즈에게 1회 질문을 보냅니다.</p>
+        <div class="composer-row">
+          <textarea id="room-input" rows="2" placeholder="채팅방에 보낼 메시지나 회의 주제를 입력하세요."></textarea>
+          <button id="btn-send-room" class="primary-btn" type="button">전송</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
